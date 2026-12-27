@@ -4,11 +4,55 @@ An order system for a small restaurant: accounts, menu, orders, payments, a
 kitchen with a limited number of stoves, delivery time from live weather, and
 a sales report.
 
-## Run it
+It runs two ways on the same SQLite database and the same `dhaba` logic:
+
+- a **web UI** (FastAPI + HTML/CSS/JS) — recommended
+- the original **terminal menu** (pure Python)
+
+## Run the web UI
 
 ```
 uv sync
 cp .env.example .env      # Windows: copy .env.example .env
+uv run web.py             # opens http://127.0.0.1:8000 in your browser
+```
+
+`uv run web.py` starts the FastAPI server with uvicorn and opens the browser
+for you. To start it without opening a browser (or on another port):
+
+```
+uv run uvicorn dhaba.web:app --host 127.0.0.1 --port 8000
+```
+
+What you can do on the page:
+
+- **Menu** — the menu card with price and stove time for every dish. Pick a
+  quantity, add to cart, and place the order from the cart bar at the bottom.
+- **Register / Login** — accounts are stored in SQLite; passwords are kept only
+  as Argon2 hashes and the session lives in an HttpOnly cookie.
+- **My orders** — your orders with live status badges (placed, paid, cooked,
+  delivered, failed).
+- **Kitchen** — the placed orders waiting for a stove. "Cook placed orders"
+  runs the async kitchen: payment first, then 2 stoves at a time, then the
+  rider. You see the final result of every order and today's delivery time.
+- **Report** — total orders, revenue (delivered only), best seller, and a
+  per-status breakdown. Each report is also saved to `report.json`.
+
+Interactive API docs come for free with FastAPI at `http://127.0.0.1:8000/docs`.
+
+```
+dhaba/
+  web.py          FastAPI app: JSON API + serves the page
+  static/
+    index.html    the page
+    style.css     warm dhaba theme (responsive)
+    app.js        vanilla JS frontend (cart, auth modal, kitchen, report)
+web.py            `uv run web.py` launcher
+```
+
+## Run the terminal menu
+
+```
 uv run main.py
 ```
 

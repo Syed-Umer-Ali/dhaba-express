@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaba Express — Ghar jaisa khana, garam garam</title>
+  <meta name="description" content="Dhaba Express — order desi khana, dekho kitchen live, aur sales report. Python for FastAPI final project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>"
+  />
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <!-- ============================ TOP BAR ============================ -->
+  <header class="topbar">
+    <a class="brand" href="#" id="brand-link">
+      <span class="brand-mark">🍲</span>
+      <span class="brand-text">
+        <strong>Dhaba Express</strong>
+        <small>Python for FastAPI · final project</small>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-view="menu" type="button">Menu</button>
+      <button class="tab" data-view="orders" type="button">My orders</button>
+      <button class="tab" data-view="kitchen" type="button">Kitchen</button>
+      <button class="tab" data-view="report" type="button">Report</button>
+    </nav>
+
+    <div class="account" id="account-area"></div>
+  </header>
+
+  <main class="wrap">
+    <!-- ============================ MENU VIEW ============================ -->
+    <section class="view" id="view-menu">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Fresh from the chulha</span>
+          <h1>Ghar jaisa khana,<br /><em>garam garam</em> aapke darwaze tak.</h1>
+          <p>
+            Chai ho, karahi ho ya biryani — order karein, humari kitchen ek saath
+            sab pakati hai, aur rider 2 stoves ke saath sab kuch deliver karta hai.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="hero-order-btn" type="button">Order now <span>↓</span></button>
+            <button class="btn btn-ghost" data-view="kitchen" type="button">See the kitchen</button>
+          </div>
+          <ul class="hero-points">
+            <li><span>🔐</span> Argon2 hashed passwords</li>
+            <li><span>⚡</span> Async kitchen · 2 stoves</li>
+            <li><span>🌦️</span> Weather based delivery</li>
+          </ul>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hc-top">
+            <span class="hc-icon">🛵</span>
+            <div>
+              <small>Aaj ki delivery</small>
+              <strong id="delivery-minutes">— min</strong>
+            </div>
+          </div>
+          <p class="hc-note" id="delivery-note">Live weather se: barish ho to 50 min, warna 30 min.</p>
+          <div class="hc-stats">
+            <div><strong>4</strong><small>Dishes</small></div>
+            <div><strong>2</strong><small>Stoves</small></div>
+            <div><strong>30–50</strong><small>Minutes</small></div>
+          </div>
+          <div class="hc-weather" id="weather-chip">🌦️ Weather check ho raha hai...</div>
+        </aside>
+      </div>
+
+      <div class="section-head" id="menu-anchor">
+        <div>
+          <span class="kicker">Menu card</span>
+          <h2>Aaj kya khaayenge?</h2>
+        </div>
+        <p class="section-note">Prices in PKR. Har dish ke saath cook time bhi likha hai.</p>
+      </div>
+
+      <div class="dish-grid" id="dish-grid"></div>
+    </section>
+
+    <!-- ============================ ORDERS VIEW ============================ -->
+    <section class="view hidden" id="view-orders">
+      <div class="section-head">
+        <div>
+          <span class="kicker">My orders</span>
+          <h2>Aapke orders</h2>
+        </div>
+        <button class="btn btn-soft btn-sm" id="refresh-orders-btn" type="button">↻ Refresh</button>
+      </div>
+      <div class="order-summary" id="orders-summary"></div>
+      <div class="order-list" id="order-list"></div>
+    </section>
+
+    <!-- ============================ KITCHEN VIEW ============================ -->
+    <section class="view hidden" id="view-kitchen">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Kitchen live</span>
+          <h2>Stoves par kya chal raha hai</h2>
+        </div>
+        <button class="btn btn-primary" id="cook-btn" type="button">🔥 Cook placed orders</button>
+      </div>
+      <p class="section-note left">
+        Har order pehle payment karta hai, phir stove ka intezaar, phir cooking aur rider.
+        Ek saath sirf 2 orders pakte hain — baaki line mein rehte hain.
+      </p>
+      <div class="kitchen-grid" id="kitchen-grid"></div>
+      <div class="kitchen-panel" id="kitchen-panel"></div>
+    </section>
+
+    <!-- ============================ REPORT VIEW ============================ -->
+    <section class="view hidden" id="view-report">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Sales report</span>
+          <h2>Dhaba ka hisaab</h2>
+        </div>
+        <button class="btn btn-soft btn-sm" id="refresh-report-btn" type="button">↻ Refresh</button>
+      </div>
+      <div class="report-stats" id="report-stats"></div>
+      <div class="report-panels">
+        <div class="panel" id="report-status"></div>
+        <div class="panel" id="report-note"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>Dhaba Express</strong> · Python for FastAPI final project ·
+      payment company is pretend, no real money moves · weather by Open-Meteo
+    </p>
+  </footer>
+
+  <!-- ============================ CART BAR ============================ -->
+  <div class="cart-bar hidden" id="cart-bar" aria-live="polite"></div>
+
+  <!-- ============================ AUTH MODAL ============================ -->
+  <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+      <button class="modal-close" id="auth-close" type="button" aria-label="Close">×</button>
+      <div class="auth-brand">🍲</div>
+      <h3 id="auth-title">Welcome back</h3>
+      <p class="auth-sub" id="auth-sub">Login karein aur order shuru karein.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-mode="login" type="button">Login</button>
+        <button class="auth-tab" data-mode="register" type="button">Register</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <label for="auth-username">
+          Username
+          <input id="auth-username" name="username" autocomplete="username" placeholder="e.g. sara" maxlength="40" />
+        </label>
+        <label for="auth-password">
+          Password
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
+        </label>
+        <p class="form-error hidden" id="auth-error" role="alert"></p>
+        <button class="btn btn-primary btn-block" id="auth-submit" type="submit">Login</button>
+      </form>
+
+      <p class="auth-foot">Passwords sirf Argon2 hash ke roop mein save hote hain.</p>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
