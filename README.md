@@ -73,6 +73,22 @@ saved. Pick `6` to cook and deliver, and `7` to see the report.
 The same commands also work by name through `handle()` (for example
 `order chai 2`), which is what the tests use.
 
+## Deploy on Vercel
+
+The repo is ready for Vercel's FastAPI preset:
+
+- `[tool.vercel] entrypoint = "dhaba.web:app"` in `pyproject.toml` tells Vercel
+  to run the FastAPI app in `dhaba/web.py` (the root `main.py` is the terminal
+  app, not the web app).
+- On Vercel the project folder is read-only, so the database, `dhaba.log` and
+  `report.json` are written to `/tmp` automatically (see `dhaba/config.py`).
+  `/tmp` belongs to one function instance, so on Vercel the data is a demo: it
+  can reset when Vercel starts a fresh instance. Locally everything stays in
+  the project folder as before.
+
+Import the GitHub repo in Vercel (framework preset: FastAPI, root directory:
+the folder with `pyproject.toml`) or run `vercel deploy` from the project root.
+
 ## Test it
 
 ```

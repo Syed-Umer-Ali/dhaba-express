@@ -16,3 +16,7 @@ dev = ["pytest"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+
+# Vercel: main.py is the terminal app, so point Vercel at the FastAPI app.
+[tool.vercel]
+entrypoint = "dhaba.web:app"

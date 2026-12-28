@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from dhaba import accounts, orders
+from dhaba import accounts, config, orders
 from dhaba.database import create_tables
 from dhaba.errors import (
     DhabaError,
@@ -190,7 +190,7 @@ async def api_cook(user: User = Depends(require_user)) -> dict:
 @app.get("/api/report")
 def api_report(user: User = Depends(require_user)) -> dict:
     report = build_report(orders.all_orders())
-    save_report(report)
+    save_report(report, config.REPORT_FILE)
     return {"report": report}
 
 
@@ -198,7 +198,11 @@ def api_report(user: User = Depends(require_user)) -> dict:
 # The web page itself
 # --------------------------------------------------------------------------
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+# Relative path on purpose: Vercel reads the StaticFiles(directory=...) call
+# at build time so it can serve these files from its CDN (and keep them in
+# the function bundle). Both point at the same folder when run from the
+# project root.
+app.mount("/static", StaticFiles(directory="dhaba/static"), name="static")
 
 
 @app.get("/", include_in_schema=False)
