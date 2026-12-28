@@ -80,11 +80,13 @@ The repo is ready for Vercel's FastAPI preset:
 - `[tool.vercel] entrypoint = "dhaba.web:app"` in `pyproject.toml` tells Vercel
   to run the FastAPI app in `dhaba/web.py` (the root `main.py` is the terminal
   app, not the web app).
-- On Vercel the project folder is read-only, so the database, `dhaba.log` and
-  `report.json` are written to `/tmp` automatically (see `dhaba/config.py`).
-  `/tmp` belongs to one function instance, so on Vercel the data is a demo: it
-  can reset when Vercel starts a fresh instance. Locally everything stays in
-  the project folder as before.
+- On Vercel the project folder is read-only (only `/tmp` is writable). At
+  startup `dhaba/config.py` checks if the project folder can be written to and
+  otherwise puts the database, `dhaba.log` and `report.json` in the system temp
+  folder (`/tmp`). `/tmp` belongs to one function instance, so on Vercel the
+  data is a demo: it can reset when Vercel starts a fresh instance. Locally
+  everything stays in the project folder as before. You can also set `DB_PATH`,
+  `LOG_FILE` and `REPORT_FILE` environment variables to override.
 
 Import the GitHub repo in Vercel (framework preset: FastAPI, root directory:
 the folder with `pyproject.toml`) or run `vercel deploy` from the project root.
